@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class EmailCampaign extends Model
+// The class name matches your file.
+// For best practices, consider renaming the file to EmailCampaign.php
+// and the class to EmailCampaign.
+class email_campaings extends Model
 {
-
+    use HasFactory;
 
     /**
      * The attributes that are mass assignable.
@@ -27,4 +31,8 @@ class EmailCampaign extends Model
     protected $casts = [
         'recipients' => 'array',
     ];
+
+    // It's good practice to explicitly set the table name
+    // if the model name doesn't follow convention.
+    protected $table = 'email_campaigns';
 }

@@ -6,6 +6,7 @@ use App\Models\Subscriber;
 use App\Models\EmailCampaign;
 use Illuminate\Http\Request;
 use App\Jobs\SendCampaignEmail;
+use App\Models\email_campaings;
 
 class EmailCampaignController extends Controller
 {
@@ -16,7 +17,7 @@ class EmailCampaignController extends Controller
     {
         // You would likely want to paginate these results as well
         $subscribers = Subscriber::latest()->paginate(10, ['*'], 'subscribers_page');
-        $campaigns = EmailCampaign::latest()->paginate(5, ['*'], 'campaigns_page');
+        $campaigns = email_campaings::latest()->paginate(5, ['*'], 'campaigns_page');
 
         return view('dashboard', compact('subscribers', 'campaigns'));
     }
